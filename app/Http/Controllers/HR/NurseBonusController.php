@@ -49,13 +49,15 @@ class NurseBonusController extends Controller
 
         $branches = Branch::where('is_active', true)->orderBy('name')->get(['id', 'name']);
 
-        // Бүх сувилагч ажилтнуудыг салбараар + нэрээр буцаана (форм-д ашиглана)
+        // Бүх сувилагч ажилтнуудыг салбараар + нэрээр буцаана (форм-д ашиглана).
+        // Нэмэлт сувилагчийн үүрэгтэй (extra_portals-д 'nurse') ажилтныг ч оруулна —
+        // JSON хайлт SQLite дээр найдваргүй тул PHP талд шүүнэ.
         $nurses = Employee::with('position')
             ->whereNull('deleted_at')
             ->where('status', 'active')
-            ->whereHas('position', fn ($q) => $q->whereRaw('LOWER(TRIM(name)) = ?', ['сувилагч']))
             ->orderBy('last_name')
             ->get()
+            ->filter(fn (Employee $e) => $e->isNurse())
             ->map(fn ($e) => [
                 'id'        => $e->id,
                 'name'      => trim($e->last_name.' '.$e->first_name),

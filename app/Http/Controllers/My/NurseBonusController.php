@@ -17,9 +17,8 @@ class NurseBonusController extends Controller
             return redirect()->route('portal.select');
         }
 
-        // Зөвхөн "Сувилагч" албан тушаал (ариутгалын сувилагч гэх мэт хасагдана)
-        $position = mb_strtolower(trim($employee->position?->name ?? ''));
-        if ($position !== 'сувилагч') {
+        // "Сувилагч" албан тушаалтан ЭСВЭЛ нэмэлт сувилагчийн үүрэгтэй ажилтан
+        if (! $employee->isNurse()) {
             return redirect()->route('portal.select');
         }
 

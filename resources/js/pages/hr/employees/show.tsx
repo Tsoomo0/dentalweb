@@ -129,6 +129,7 @@ const PORTAL_LABELS: Record<string, string> = {
     reception: 'Ресепшн портал',
     lab: 'Лаб портал',
     hr: 'HR портал',
+    nurse: 'Сувилагчийн үүрэг',
 };
 
 const SCHEDULE_LABELS: Record<string, string> = {

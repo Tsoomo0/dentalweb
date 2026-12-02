@@ -41,7 +41,8 @@ export function MySidebar() {
     const schedulePerms = (employee?.schedule_permissions ?? []) as string[];
     // Ресепшний урамшуулал: үндсэн ресепшн ЭСВЭЛ extra_portals дотор 'reception' (хайбрид сувилагч)
     const isReception = positionLower.includes('ресепш') || extras.includes('reception');
-    const isNurse     = positionLower.includes('сувилагч');
+    // Сувилагчийн урамшуулал: үндсэн "Сувилагч" ЭСВЭЛ extra_portals дотор 'nurse' (ресепшн мөн сувилагч хийдэг)
+    const isNurse     = positionLower.trim() === 'сувилагч' || extras.includes('nurse');
     const canManageSchedule = schedulePerms.length > 0;
 
     const navItems = [

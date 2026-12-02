@@ -129,7 +129,7 @@ class EmployeeController extends Controller
             'password' => 'required|string|min:6',
             'email' => 'nullable|email|max:191|unique:users,email',
             'extra_portals' => 'nullable|array',
-            'extra_portals.*' => 'in:reception,lab,hr',
+            'extra_portals.*' => 'in:reception,lab,hr,nurse',
             'schedule_permissions' => 'nullable|array',
             'schedule_permissions.*' => ['string', 'regex:/^(\*|\d+)$/'], // албан тушаалын id эсвэл '*' (бүгд)
         ], [
@@ -372,7 +372,7 @@ class EmployeeController extends Controller
             'position_id' => 'required|exists:positions,id',
             'salary' => 'required|numeric|min:0',
             'extra_portals' => 'nullable|array',
-            'extra_portals.*' => 'in:reception,lab,hr',
+            'extra_portals.*' => 'in:reception,lab,hr,nurse',
             'schedule_permissions' => 'nullable|array',
             'schedule_permissions.*' => ['string', 'regex:/^(\*|\d+)$/'], // албан тушаалын id эсвэл '*' (бүгд)
         ]);

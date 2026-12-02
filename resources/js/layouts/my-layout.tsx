@@ -53,7 +53,8 @@ export default function MyLayout({ children, breadcrumbs = [] }: Props) {
     const schedulePerms = (employee?.schedule_permissions ?? []) as string[];
     // Ресепшний урамшуулал: үндсэн ресепшн, ЭСВЭЛ extra_portals дотор 'reception' (сувилагч мөн ресепшний ажил хийдэг)
     const isReception = positionLower.includes('ресепш') || extras.includes('reception');
-    const isNurse     = positionLower.includes('сувилагч');
+    // Сувилагчийн урамшуулал: үндсэн "Сувилагч" ЭСВЭЛ extra_portals дотор 'nurse' (ресепшн мөн сувилагч хийдэг)
+    const isNurse     = positionLower.trim() === 'сувилагч' || extras.includes('nurse');
     const canManageSchedule = schedulePerms.length > 0;
     const moreItems = [
         ...MORE_ITEMS.slice(0, 1), // ажлын хуваарь

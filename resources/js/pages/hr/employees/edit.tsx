@@ -401,13 +401,14 @@ export default function EditEmployee({ employee, branches, positions }: Props) {
                                     <SectionTitle>Нэмэлт портал нэвтрэх эрх</SectionTitle>
                                     <div className="rounded-lg border border-amber-200/60 dark:border-amber-800/40 bg-amber-50/40 dark:bg-amber-950/15 p-4">
                                         <p className="text-xs text-amber-700 dark:text-amber-300 mb-3">
-                                            Үндсэн албан тушаалаасаа гадна <strong>тэмдэглэсэн портал руу нэвтэрч ажиллах</strong> эрх олгоно. Жишээ нь сувилагч хааяа ресепшний ажил гүйцэтгэдэг бол "Ресепшн" -ийг тэмдэглэнэ.
+                                            Үндсэн албан тушаалаасаа гадна <strong>тэмдэглэсэн портал руу нэвтэрч ажиллах</strong> эрх олгоно. Жишээ нь сувилагч хааяа ресепшний ажил гүйцэтгэдэг бол "Ресепшн" -ийг, ресепшн хажуугаар сувилагч хийдэг бол "Сувилагчийн үүрэг"-ийг тэмдэглэнэ (сувилагчийн урамшуулалд хамрагдана).
                                         </p>
-                                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
                                             {[
                                                 { value: 'reception', label: 'Ресепшн портал' },
                                                 { value: 'lab',       label: 'Лаб портал' },
                                                 { value: 'hr',        label: 'HR портал' },
+                                                { value: 'nurse',     label: 'Сувилагчийн үүрэг' },
                                             ].map(opt => {
                                                 const checked = form.extra_portals.includes(opt.value);
                                                 return (

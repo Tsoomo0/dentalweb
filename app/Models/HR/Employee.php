@@ -90,6 +90,21 @@ class Employee extends Model
         return is_array($extras) && in_array($portal, $extras, true);
     }
 
+    /**
+     * Сувилагчийн үүрэг гүйцэтгэдэг эсэх (сувилагчийн урамшуулалд хамрагдана):
+     * - үндсэн албан тушаал нь яг "Сувилагч" (ариутгалын сувилагч гэх мэт хасагдана), ЭСВЭЛ
+     * - extra_portals дотор 'nurse' (жишээ нь ресепшн хажуугаар сувилагч хийдэг).
+     * 'nurse' нь жинхэнэ портал биш — зөвхөн урамшууллын эрх.
+     */
+    public function isNurse(): bool
+    {
+        if (mb_strtolower(trim($this->position?->name ?? '')) === 'сувилагч') {
+            return true;
+        }
+        $extras = $this->extra_portals ?? [];
+        return is_array($extras) && in_array('nurse', $extras, true);
+    }
+
     // ── Relations ────────────────────────────────────────────────────────────
 
     public function user(): BelongsTo
