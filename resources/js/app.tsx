@@ -5,6 +5,7 @@ import { createInertiaApp } from '@inertiajs/react';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createRoot } from 'react-dom/client';
 import { route as routeFn } from 'ziggy-js';
+import { HolidayDecorations } from './components/holiday-decorations';
 import { PwaInstallPrompt } from './components/pwa-install-prompt';
 import { initializeTheme } from './hooks/use-appearance';
 
@@ -22,6 +23,7 @@ createInertiaApp({
             <>
                 <App {...props} />
                 <PwaInstallPrompt />
+                <HolidayDecorations initialPage={props.initialPage} />
             </>
         );
     },
